@@ -13,12 +13,16 @@
     return Array.prototype.slice.call(document.querySelectorAll("#grade .card"));
   }
 
+  function normalizar(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
   function filtrar() {
-    var termo = busca.value.trim().toLowerCase();
+    var termo = normalizar(busca.value.trim());
     var visiveis = 0;
     cards().forEach(function (card) {
       var categoriaOk = categoriaAtiva === "todas" || card.getAttribute("data-categoria") === categoriaAtiva;
-      var texto = ((card.getAttribute("data-nome") || "") + " " + card.textContent).toLowerCase();
+      var texto = normalizar((card.getAttribute("data-nome") || "") + " " + card.textContent);
       var mostrar = categoriaOk && (!termo || texto.indexOf(termo) !== -1);
       card.hidden = !mostrar;
       if (mostrar) visiveis++;
