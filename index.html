@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promozê — Achou a promo? É Promozê!</title>
+<meta name="description" content="Promozê — plataforma brasileira de ofertas e afiliados. Achou a promo? É Promozê!">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <h1 class="logo">Promozê<span class="logo-acento">!</span></h1>
+    <p class="tagline">Achou a promo? É Promozê!</p>
+    <p class="subtitulo">Ofertas inteligentes todos os dias — Brasil</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="busca-area" aria-label="Buscar ofertas">
+    <input type="search" id="busca" placeholder="Buscar oferta... ex: air fryer, tênis, fone" aria-label="Buscar oferta">
+    <p class="aviso-exemplo">As primeiras ofertas entram aqui assim que o cadastro bancário for confirmado. Nada aqui é preço ou link real ainda.</p>
+    <p style="text-align:center">Acompanhe no Instagram: <a href="https://www.instagram.com/promoze.oficial/">@promoze.oficial</a></p>
+  </section>
+
+  <section class="grade" aria-label="Ofertas">
+    <article class="card">
+      <span class="categoria">Em breve</span>
+      <h2>Primeiras ofertas chegando</h2>
+      <p class="descricao">Estamos cadastrando os dados para receber as comissões. Assim que confirmar, as ofertas reais da Shopee aparecem aqui, sempre com #publicidade e preço conferido na hora.</p>
+      <p class="loja">Loja: Shopee</p>
+      <a class="botao" href="https://www.instagram.com/promoze.oficial/">Seguir @promoze.oficial</a>
+      <p class="publicidade">#publicidade — links comissionados</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>Promozê</strong> — plataforma brasileira de ofertas afiliadas. Achou a promo? É Promozê!</p>
+    <p>Preços conferidos na hora da postagem, podem mudar.</p>
+    <p>Links comissionados — #publicidade. Ao comprar por um link da Promozê, podemos receber uma comissão, sem custo extra para você.</p>
+    <p class="rodape-exemplo">Site no ar — primeiras ofertas reais em breve, após confirmação do cadastro.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var busca = document.getElementById('busca');
+  var botoes = document.querySelectorAll('.filtro');
+  var cards = document.querySelectorAll('.card');
+  var semResultado = document.getElementById('sem-resultado');
+  var categoriaAtiva = 'todas';
+
+  function filtrar() {
+    var termo = busca.value.trim().toLowerCase();
+    var visiveis = 0;
+    cards.forEach(function (card) {
+      var categoriaOk = categoriaAtiva === 'todas' || card.dataset.categoria === categoriaAtiva;
+      var texto = (card.dataset.nome + ' ' + card.textContent).toLowerCase();
+      var buscaOk = !termo || texto.indexOf(termo) !== -1;
+      var mostrar = categoriaOk && buscaOk;
+      card.style.display = mostrar ? '' : 'none';
+      if (mostrar) visiveis++;
+    });
+    semResultado.hidden = visiveis !== 0;
+  }
+
+  busca.addEventListener('input', filtrar);
+
+  botoes.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      botoes.forEach(function (b) { b.classList.remove('ativo'); });
+      botao.classList.add('ativo');
+      categoriaAtiva = botao.dataset.categoria;
+      filtrar();
+    });
+  });
+})();
+</script>
+</body>
+</html>
