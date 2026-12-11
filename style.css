@@ -12,6 +12,14 @@
   --raio:16px;
 }
 *{box-sizing:border-box}
+/* CORREÇÃO v6 — bug dos filtros: o navegador esconde [hidden] com
+   display:none, mas uma regra de classe como .card{display:flex}
+   tem especificidade maior e vencia o [hidden], então os cards
+   nunca sumiam e o filtro parecia não funcionar. Esta regra
+   garante que todo elemento escondido pelo JS suma de verdade,
+   inclusive .card e .sem-resultado. */
+[hidden]{display:none !important}
+.card[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
