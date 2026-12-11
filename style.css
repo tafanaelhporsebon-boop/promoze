@@ -1,46 +1,92 @@
-/* Promozê — site base local. Sem dependências externas. */
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f6f7f9; color: #1a1a1a; line-height: 1.5; }
-.container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-
-.topo { background: #111827; color: #fff; padding: 32px 0 24px; text-align: center; }
-.logo { margin: 0; font-size: 2.6rem; letter-spacing: -1px; }
-.logo-acento { color: #f59e0b; }
-.tagline { margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; color: #fbbf24; }
-.subtitulo { margin: 6px 0 0; color: #d1d5db; }
-
-.busca-area { padding: 24px 0 8px; }
-#busca { width: 100%; padding: 14px 16px; font-size: 1rem; border: 2px solid #d1d5db; border-radius: 10px; background: #fff; }
-#busca:focus { outline: none; border-color: #f59e0b; }
-.aviso-exemplo { color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
-
-.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
-.filtro { padding: 10px 16px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; cursor: pointer; font-size: .95rem; }
-.filtro:hover { border-color: #f59e0b; }
-.filtro.ativo { background: #111827; color: #fff; border-color: #111827; font-weight: 700; }
-
-.sem-resultado { text-align: center; color: #6b7280; padding: 24px 0; }
-
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding-bottom: 32px; }
-.card { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-.card h2 { margin: 0; font-size: 1.15rem; }
-.selo { position: absolute; top: 12px; right: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: .75rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-.categoria { font-size: .8rem; font-weight: 700; color: #b45309; text-transform: uppercase; letter-spacing: .04em; padding-right: 70px; }
-.descricao { margin: 0; color: #4b5563; }
-.preco { margin: 0; font-size: 1.05rem; }
-.preco strong { font-size: 1.4rem; color: #15803d; }
-.preco-antigo { text-decoration: line-through; color: #9ca3af; margin-right: 8px; font-size: .95rem; }
-.loja, .conferencia { margin: 0; font-size: .9rem; color: #6b7280; }
-.botao { display: block; text-align: center; margin-top: auto; padding: 12px; background: #f59e0b; color: #111827; font-weight: 800; text-decoration: none; border-radius: 8px; }
-.botao:hover { background: #d97706; color: #fff; }
-.publicidade { margin: 0; font-size: .8rem; font-weight: 700; color: #92400e; text-align: center; }
-
-.rodape { background: #111827; color: #d1d5db; padding: 28px 0; font-size: .95rem; }
-.rodape strong { color: #fff; }
-.rodape-exemplo { color: #9ca3af; }
-
-@media (max-width: 600px) {
-  .logo { font-size: 2rem; }
-  .tagline { font-size: 1.05rem; }
-  .grade { grid-template-columns: 1fr; }
+/* Promozê v2 — site estático, sem dependências externas, sem JS de terceiros.
+   Cores da marca: violeta escuro + laranja. Mobile-first, acessível. */
+:root{
+  --violeta:#1e1b4b; --violeta-2:#2d2a6e; --violeta-3:#3b368f;
+  --laranja:#f59e0b; --laranja-2:#d97706; --laranja-claro:#fef3c7;
+  --verde:#15803d; --verde-claro:#dcfce7;
+  --fundo:#f6f7f9; --texto:#1a1a1a; --cinza:#4b5563; --cinza-claro:#6b7280;
+  --borda:#e5e7eb; --branco:#fff; --raio:14px;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--violeta-3)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.container{max-width:1120px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--laranja);color:#111827;padding:10px 16px;font-weight:800;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+/* Topo / hero */
+.topo{background:linear-gradient(135deg,var(--violeta) 0%,var(--violeta-2) 60%,#4c1d95 100%);color:#fff}
+.topo-interno{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:28px 0 24px}
+.logo-img{width:84px;height:84px;border-radius:20px;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.topo-texto{flex:1;min-width:240px}
+.logo{margin:0;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-1px;line-height:1.05}
+.logo-acento{color:var(--laranja)}
+.tagline{margin:6px 0 0;font-size:clamp(1.05rem,3vw,1.35rem);font-weight:800;color:#fbbf24}
+.subtitulo{margin:6px 0 0;color:#d1d5db;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;text-align:center;padding:13px 20px;border-radius:10px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+.btn-laranja{background:var(--laranja);color:#111827}
+.btn-laranja:hover{background:var(--laranja-2);color:#fff}
+.btn-borda{border-color:#fff;color:#fff}
+.btn-borda:hover{background:rgba(255,255,255,.12)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0;padding:0;list-style:none;color:#e5e7eb;font-size:.92rem}
+.hero-stats strong{color:#fff}
+
+/* Selos de confiança */
+.selos{background:var(--branco);border-bottom:1px solid var(--borda)}
+.selos ul{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;list-style:none;margin:0;padding:12px 16px;font-size:.92rem;font-weight:700;color:var(--violeta)}
+.selos li::before{content:"✓ ";color:var(--verde);font-weight:900}
+
+/* Busca e filtros */
+.busca-area{padding:24px 0 6px}
+#busca{width:100%;padding:15px 16px;font-size:1.05rem;border:2px solid #d1d5db;border-radius:12px;background:#fff}
+#busca:focus{border-color:var(--laranja);outline:none;box-shadow:0 0 0 3px var(--laranja-claro)}
+.busca-dica{margin:10px 2px 0;color:var(--cinza);font-size:.92rem}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.filtro{padding:11px 16px;border:1px solid #d1d5db;border-radius:999px;background:#fff;cursor:pointer;font-size:.95rem;font-weight:700;color:var(--texto)}
+.filtro:hover{border-color:var(--laranja)}
+.filtro[aria-pressed="true"]{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+.ordenar{margin:6px 0 0;color:var(--cinza);font-size:.9rem}
+.sem-resultado{text-align:center;color:var(--cinza-claro);padding:28px 0}
+
+/* Grade de ofertas */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:18px 0 36px}
+.card{position:relative;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card:hover{box-shadow:0 8px 24px rgba(30,27,75,.14);border-color:#c7c3f5}
+.card h2{margin:0;font-size:1.15rem;line-height:1.3}
+.selo-desconto{position:absolute;top:12px;right:12px;background:var(--verde);color:#fff;font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px}
+.selo-extra{background:var(--laranja);color:#111827;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px}
+.categoria{font-size:.78rem;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:.04em;padding-right:64px}
+.descricao{margin:0;color:var(--cinza)}
+.preco{margin:0;font-size:1.05rem}
+.preco strong{font-size:1.55rem;color:var(--verde)}
+.preco-antigo{text-decoration:line-through;color:#9ca3af;margin-right:8px;font-size:.95rem}
+.loja,.conferencia{margin:0;font-size:.88rem;color:var(--cinza-claro)}
+.botao{display:block;text-align:center;margin-top:auto;padding:13px;background:var(--laranja);color:#111827;font-weight:800;text-decoration:none;border-radius:10px;font-size:1.02rem}
+.botao:hover{background:var(--laranja-2);color:#fff}
+.publicidade{margin:0;font-size:.8rem;font-weight:800;color:#92400e;text-align:center}
+.aviso-preco{margin:0;font-size:.82rem;color:var(--cinza-claro);text-align:center}
+
+/* Como funciona + FAQ */
+.como,.faq{background:#fff;border-top:1px solid var(--borda);padding:28px 0}
+.como h2,.faq h2{margin:0 0 12px;font-size:1.4rem;color:var(--violeta)}
+.como ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.faq details{border:1px solid var(--borda);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;color:var(--violeta)}
+.faq p{margin:8px 0 0;color:var(--cinza)}
+
+/* Rodapé */
+.rodape{background:var(--violeta);color:#d1d5db;padding:30px 0;font-size:.95rem}
+.rodape strong{color:#fff}
+.rodape a{color:#fbbf24}
+.rodape-exemplo{color:#9ca3af}
+@media (max-width:600px){
+  .topo-interno{padding:22px 0 18px}
+  .logo-img{width:64px;height:64px}
+  .grade{grid-template-columns:1fr}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
