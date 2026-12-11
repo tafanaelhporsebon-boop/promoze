@@ -4,47 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Promozê — Ofertas da Shopee com desconto | Achou a promo? É Promozê!</title>
-<meta name="description" content="Promozê — ofertas reais da Shopee com desconto, conferidas na hora. Beleza, moda, esporte, casa, cozinha e eletrônicos. Achou a promo? É Promozê!">
+<meta name="description" content="Promozê — ofertas reais da Shopee, conferidas na hora. Beleza, casa, cozinha e eletrônicos. Achou a promo? É Promozê!">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tafanaelhporsebon-boop.github.io/promoze/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Promozê">
 <meta property="og:title" content="Promozê — Achou a promo? É Promozê!">
-<meta property="og:description" content="Ofertas reais da Shopee com desconto, conferidas na hora. Preço pode mudar — confira sempre na loja.">
+<meta property="og:description" content="Ofertas reais da Shopee, conferidas na hora. Preço pode mudar — confira sempre na loja.">
 <meta property="og:url" content="https://tafanaelhporsebon-boop.github.io/promoze/">
 <meta property="og:image" content="https://tafanaelhporsebon-boop.github.io/promoze/logo-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Promozê — Achou a promo? É Promozê!">
-<meta name="twitter:description" content="Ofertas reais da Shopee com desconto, conferidas na hora.">
+<meta name="twitter:description" content="Ofertas reais da Shopee, conferidas na hora.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0b0b14">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#grade">Pular para as ofertas</a>
 
-<header class="topo">
-  <div class="container topo-interno">
-    <img class="logo-img" src="logo-512.png" alt="Logo Promozê — letra P laranja em etiqueta sobre fundo violeta" width="84" height="84" fetchpriority="high">
-    <div class="topo-texto">
-      <h1 class="logo">Promozê<span class="logo-acento">!</span></h1>
-      <p class="tagline">Achou a promo? É Promozê!</p>
-      <p class="subtitulo">3 ofertas reais da Shopee, conferidas na hora. Sem preço inventado, sem link falso — só o que a gente conferiu.</p>
-      <div class="hero-cta">
-        <a class="btn btn-laranja" href="#grade">Ver ofertas de hoje</a>
-        <a class="btn btn-borda" href="https://www.instagram.com/promoze.oficial/" target="_blank" rel="noopener">Seguir @promoze.oficial</a>
-      </div>
-      <ul class="hero-stats">
-        <li><strong>3%</strong> comissão padrão Shopee</li>
-        <li><strong>7 dias</strong> de cookie</li>
-        <li><strong>#publicidade</strong> em tudo</li>
-      </ul>
+<!-- Topo fixo, estilo app de ofertas: logo + busca + Instagram -->
+<header class="topbar">
+  <div class="container topbar-interno">
+    <a class="marca" href="#topo" aria-label="Promozê — voltar ao topo">
+      <img class="marca-logo" src="logo-512.png" alt="Logo Promozê — letra P laranja em etiqueta sobre fundo violeta" width="44" height="44">
+      <span class="marca-nome">promozê<span class="marca-ponto">!</span></span>
+    </a>
+    <div class="topbar-busca" role="search">
+      <label class="visually-hidden" for="busca">Buscar oferta</label>
+      <input type="search" id="busca" placeholder="Buscar oferta... ex: perfume, liquidificador, cafeteira" aria-label="Buscar oferta" autocomplete="off">
     </div>
+    <a class="btn btn-insta" href="https://www.instagram.com/promoze.oficial/" target="_blank" rel="noopener">@promoze.oficial</a>
   </div>
 </header>
 
+<!-- Hero -->
+<section class="hero" id="topo">
+  <div class="container hero-interno">
+    <p class="hero-selo">Ofertas da Shopee · conferidas hoje</p>
+    <h1>Achou a promo?<br><span class="hero-destaque">É Promozê!</span></h1>
+    <p class="hero-sub">Ofertas reais, preço conferido na hora, link direto para a Shopee. Sem cadastro, sem enrolação — só a promo que vale a pena.</p>
+    <div class="hero-cta">
+      <a class="btn btn-laranja" href="#grade">Ver ofertas de hoje</a>
+      <a class="btn btn-borda" href="#cupons">Ver cupons</a>
+    </div>
+    <ul class="hero-stats" aria-label="Números da Promozê">
+      <li><strong>3</strong> ofertas verificadas hoje</li>
+      <li><strong>11/12/2026</strong> última conferência</li>
+      <li><strong>#publicidade</strong> em tudo</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Selos de confiança -->
 <nav class="selos" aria-label="Selos de confiança">
   <ul>
     <li>Preço conferido na hora</li>
@@ -55,65 +70,119 @@
 </nav>
 
 <main class="container">
-  <section class="busca-area" aria-label="Buscar ofertas">
-    <label for="busca" class="visually-hidden" style="position:absolute;left:-9999px">Buscar oferta</label>
-    <input type="search" id="busca" placeholder="Buscar oferta... ex: air fryer, tênis, fone" aria-label="Buscar oferta" autocomplete="off">
-    <p class="busca-dica">Dica: busca por produto, marca ou categoria. O preço na Shopee pode mudar — o valor aqui é o conferido na data e hora indicadas em cada card.</p>
-  </section>
 
-  <nav class="filtros" aria-label="Filtrar por categoria">
-    <button class="filtro" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
-    <button class="filtro" type="button" data-categoria="beleza-moda-esporte" aria-pressed="false">Beleza / Moda / Esporte</button>
-    <button class="filtro" type="button" data-categoria="casa-cozinha" aria-pressed="false">Casa / Cozinha / Eletroportáteis</button>
-    <button class="filtro" type="button" data-categoria="eletronicos" aria-pressed="false">Eletrônicos</button>
+  <!-- Espaço publicitário 1 — topo (futuro AdSense). Vazio por enquanto, sem anúncio falso. -->
+  <div class="ad" id="ad-topo" data-ad-slot="ad-topo" role="complementary" aria-label="Espaço publicitário">
+    <span class="ad-rotulo">Anúncio</span>
+    <p class="ad-texto">Espaço publicitário</p>
+    <p class="ad-sub">Em breve, anúncios do Google AdSense aqui.</p>
+  </div>
+
+  <!-- Categorias em chips, como nos apps de oferta -->
+  <nav class="chips" aria-label="Filtrar por categoria">
+    <button class="chip" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
+    <button class="chip" type="button" data-categoria="beleza-moda-esporte" aria-pressed="false">Beleza</button>
+    <button class="chip" type="button" data-categoria="casa-cozinha" aria-pressed="false">Casa / Cozinha</button>
+    <button class="chip" type="button" data-categoria="eletronicos" aria-pressed="false">Eletrônicos</button>
+    <button class="chip" type="button" data-categoria="gamer" aria-pressed="false">Gamer</button>
+    <button class="chip" type="button" data-categoria="cupons" aria-pressed="false">Cupons</button>
   </nav>
 
-  <p id="sem-resultado" class="sem-resultado" hidden>Nenhuma oferta encontrada para essa busca ou filtro. Tente outra palavra.</p>
+  <p class="dica">Dica: busca por produto, marca ou categoria. O preço na Shopee pode mudar — o valor aqui é o conferido na data e hora de cada card.</p>
+  <p id="sem-resultado" class="sem-resultado" hidden>Nenhuma oferta nessa categoria ainda. Volte em breve — a gente confere ofertas novas todo dia.</p>
 
-  <p class="busca-dica"><strong>3 ofertas verificadas hoje, 11/12/2026</strong> — preços conferidos na Shopee na data e hora de cada card.</p>
-
-  <section class="grade" id="grade" aria-label="Ofertas verificadas">
-    <article class="card" data-categoria="beleza-moda-esporte" data-nome="Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp">
-      <p class="categoria">Beleza / Moda / Esporte</p>
-      <h2>Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp</h2>
-      <p class="descricao">Perfume feminino, 100 ml.</p>
-      <p class="preco"><strong>R$ 149,00</strong> · R$ 141,55 no Pix</p>
-      <p class="loja">Vendedor: A.star — 10 mil+ vendidos, avaliação 4.8</p>
-      <p class="conferencia">Conferido em 11/12/2026 ~15:03</p>
-      <a class="botao" href="https://s.shopee.com.br/6L6hrma5ev" target="_blank" rel="noopener">Ver oferta na Shopee</a>
-      <p class="publicidade">#publicidade</p>
-      <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
-    </article>
-
-    <article class="card" data-categoria="casa-cozinha" data-nome="Liquidificador Mondial L-99 550W 3 velocidades L-99-FR">
-      <p class="categoria">Casa / Cozinha / Eletroportáteis</p>
-      <h2>Liquidificador Mondial L-99 550W, 3 velocidades, L-99-FR</h2>
-      <p class="descricao">Liquidificador Mondial L-99, 550W, 3 velocidades.</p>
-      <p class="preco"><strong>R$ 121,42</strong> · R$ 115,35 no Pix</p>
-      <p class="loja">Vendedor: Dutra Máquinas, Loja Oficial — 70 mil+ vendidos, avaliação 4.9</p>
-      <p class="conferencia">Conferido em 11/12/2026 ~15:04 · Oferta válida até 31/12/2026</p>
-      <a class="botao" href="https://s.shopee.com.br/6AnHfXqhtJ" target="_blank" rel="noopener">Ver oferta na Shopee</a>
-      <p class="publicidade">#publicidade</p>
-      <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
-    </article>
-
-    <article class="card" data-categoria="casa-cozinha" data-nome="Cafeteira Elétrica Mondial Dolce Arome Black C-30-18X-FB 18 cafés">
-      <p class="categoria">Casa / Cozinha / Eletroportáteis</p>
-      <h2>Cafeteira Elétrica Mondial Dolce Arome Black C-30-18X-FB, 18 cafés</h2>
-      <p class="descricao">Cafeteira elétrica Mondial Dolce Arome Black, para 18 cafés.</p>
-      <p class="preco"><strong>R$ 94,63</strong> · R$ 89,90 no Pix</p>
-      <p class="loja">Vendedor: Magalu, Loja Oficial — 978 vendidos, avaliação 5.0</p>
-      <p class="conferencia">Conferido em 11/12/2026 ~15:06</p>
-      <a class="botao" href="https://s.shopee.com.br/7pvVek80gg" target="_blank" rel="noopener">Ver oferta na Shopee</a>
-      <p class="publicidade">#publicidade</p>
-      <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
-    </article>
+  <!-- Cupons e promoções — SEM cupom inventado -->
+  <section class="cupons" id="cupons" aria-label="Cupons e promoções">
+    <div class="secao-cabecalho">
+      <h2>Cupons e promoções</h2>
+      <p>Só cupom conferido entra aqui. Nenhum cupom inventado.</p>
+    </div>
+    <div class="cupons-lista">
+      <article class="cupom cupom-vazio">
+        <p class="cupom-valor">Em breve</p>
+        <p class="cupom-descricao">Cupons verificados da Shopee</p>
+        <p class="cupom-aviso">A gente está conferindo os cupons da Shopee. Quando um cupom real e válido aparecer, ele entra aqui com a validade e as regras.</p>
+      </article>
+      <article class="cupom cupom-vazio">
+        <p class="cupom-valor">Em breve</p>
+        <p class="cupom-descricao">Cupons de loja</p>
+        <p class="cupom-aviso">Cupom de loja só vale na loja certa e por tempo limitado — por isso só publicamos depois de conferir na página da loja.</p>
+      </article>
+    </div>
   </section>
+
+  <!-- Ofertas em destaque -->
+  <section aria-label="Ofertas em destaque">
+    <div class="secao-cabecalho">
+      <h2 id="grade-titulo">Ofertas em destaque</h2>
+      <p><strong>3 ofertas verificadas hoje, 11/12/2026</strong> — preços conferidos na Shopee na data e hora de cada card.</p>
+    </div>
+
+    <div class="grade" id="grade">
+      <article class="card" data-categoria="beleza-moda-esporte" data-nome="Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp">
+        <div class="card-visual" aria-hidden="true">
+          <span class="card-icone">P</span>
+          <span class="card-loja">Shopee</span>
+        </div>
+        <p class="categoria">Beleza / Moda / Esporte</p>
+        <h3>Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp</h3>
+        <p class="descricao">Perfume feminino, 100 ml.</p>
+        <p class="preco"><strong>R$ 149,00</strong></p>
+        <p class="preco-pix">R$ 141,55 no Pix</p>
+        <p class="loja">Vendedor: A.star — 10 mil+ vendidos, avaliação 4.8</p>
+        <p class="conferencia">Conferido em 11/12/2026 ~15:03</p>
+        <a class="botao" href="https://s.shopee.com.br/6L6hrma5ev" target="_blank" rel="noopener">Ver oferta na Shopee</a>
+        <p class="publicidade">#publicidade</p>
+        <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
+      </article>
+
+      <article class="card" data-categoria="casa-cozinha" data-nome="Liquidificador Mondial L-99 550W 3 velocidades L-99-FR">
+        <div class="card-visual" aria-hidden="true">
+          <span class="card-icone">L</span>
+          <span class="card-loja">Shopee</span>
+        </div>
+        <p class="categoria">Casa / Cozinha / Eletroportáteis</p>
+        <h3>Liquidificador Mondial L-99 550W, 3 velocidades, L-99-FR</h3>
+        <p class="descricao">Liquidificador Mondial L-99, 550W, 3 velocidades.</p>
+        <p class="preco"><strong>R$ 121,42</strong></p>
+        <p class="preco-pix">R$ 115,35 no Pix</p>
+        <p class="loja">Vendedor: Dutra Máquinas, Loja Oficial — 70 mil+ vendidos, avaliação 4.9</p>
+        <p class="conferencia">Conferido em 11/12/2026 ~15:04 · Oferta válida até 31/12/2026</p>
+        <a class="botao" href="https://s.shopee.com.br/6AnHfXqhtJ" target="_blank" rel="noopener">Ver oferta na Shopee</a>
+        <p class="publicidade">#publicidade</p>
+        <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
+      </article>
+
+      <article class="card" data-categoria="casa-cozinha" data-nome="Cafeteira Elétrica Mondial Dolce Arome Black C-30-18X-FB 18 cafés">
+        <div class="card-visual" aria-hidden="true">
+          <span class="card-icone">C</span>
+          <span class="card-loja">Shopee</span>
+        </div>
+        <p class="categoria">Casa / Cozinha / Eletroportáteis</p>
+        <h3>Cafeteira Elétrica Mondial Dolce Arome Black C-30-18X-FB, 18 cafés</h3>
+        <p class="descricao">Cafeteira elétrica Mondial Dolce Arome Black, para 18 cafés.</p>
+        <p class="preco"><strong>R$ 94,63</strong></p>
+        <p class="preco-pix">R$ 89,90 no Pix</p>
+        <p class="loja">Vendedor: Magalu, Loja Oficial — 978 vendidos, avaliação 5.0</p>
+        <p class="conferencia">Conferido em 11/12/2026 ~15:06</p>
+        <a class="botao" href="https://s.shopee.com.br/7pvVek80gg" target="_blank" rel="noopener">Ver oferta na Shopee</a>
+        <p class="publicidade">#publicidade</p>
+        <p class="aviso-preco">Preço conferido na hora indicada; pode mudar na Shopee. Confira o valor final na loja.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Espaço publicitário 2 — no meio do conteúdo (futuro AdSense) -->
+  <div class="ad" id="ad-meio" data-ad-slot="ad-meio" role="complementary" aria-label="Espaço publicitário">
+    <span class="ad-rotulo">Anúncio</span>
+    <p class="ad-texto">Espaço publicitário</p>
+    <p class="ad-sub">Em breve, anúncios do Google AdSense aqui.</p>
+  </div>
 
   <section class="como" aria-label="Como funciona">
     <h2>Como funciona</h2>
     <ol>
-      <li><strong>A gente confere</strong> o preço e o desconto na página da Shopee, na data e hora indicadas no card.</li>
+      <li><strong>A gente confere</strong> o preço na página da Shopee, na data e hora indicadas no card.</li>
       <li><strong>Você clica em “Ver oferta na Shopee”</strong> e abre a página do produto na loja, sem cadastro aqui.</li>
       <li><strong>Se comprar, a Promozê pode ganhar uma comissão</strong> — sem custo extra para você. É #publicidade.</li>
     </ol>
@@ -124,6 +193,7 @@
     <details><summary>O preço aqui é garantido?</summary><p>Não. O preço é o conferido na data e hora do card e pode mudar na Shopee a qualquer momento. Confira sempre o valor final na página da loja antes de comprar.</p></details>
     <details><summary>Vocês vendem os produtos?</summary><p>Não. A Promozê só indica ofertas da Shopee. A compra, o pagamento e a entrega são todos na Shopee, na loja do vendedor.</p></details>
     <details><summary>Por que tem #publicidade?</summary><p>Porque os links são de afiliado: se você comprar por eles, a Promozê pode receber uma comissão. A lei exige deixar isso claro, e a gente deixa em todo card.</p></details>
+    <details><summary>Por que a seção de cupons está vazia?</summary><p>Porque só publicamos cupom depois de conferir se ele existe, se está válido e quais são as regras. Cupom inventado seria propaganda enganosa — então a seção fica como “Em breve” até ter um cupom real verificado.</p></details>
   </section>
 </main>
 
@@ -136,36 +206,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  "use strict";
-  var busca = document.getElementById('busca');
-  var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtro'));
-  var semResultado = document.getElementById('sem-resultado');
-  var categoriaAtiva = 'todas';
-  function cards() { return Array.prototype.slice.call(document.querySelectorAll('#grade .card')); }
-  function filtrar() {
-    var termo = busca.value.trim().toLowerCase();
-    var visiveis = 0;
-    cards().forEach(function (card) {
-      var categoriaOk = categoriaAtiva === 'todas' || card.getAttribute('data-categoria') === categoriaAtiva;
-      var texto = ((card.getAttribute('data-nome') || '') + ' ' + card.textContent).toLowerCase();
-      var mostrar = categoriaOk && (!termo || texto.indexOf(termo) !== -1);
-      card.hidden = !mostrar;
-      if (mostrar) visiveis++;
-    });
-    semResultado.hidden = visiveis !== 0;
-  }
-  busca.addEventListener('input', filtrar);
-  botoes.forEach(function (botao) {
-    botao.addEventListener('click', function () {
-      botoes.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      botao.setAttribute('aria-pressed', 'true');
-      categoriaAtiva = botao.getAttribute('data-categoria');
-      filtrar();
-    });
-  });
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>

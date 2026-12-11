@@ -1,92 +1,126 @@
-/* Promozê v2 — site estático, sem dependências externas, sem JS de terceiros.
-   Cores da marca: violeta escuro + laranja. Mobile-first, acessível. */
+/* Promozê v3 — tema escuro, inspirado no visual dos apps de ofertas
+   (fundo escuro, cards em destaque, busca em evidência, chips de categoria).
+   Nenhuma marca, texto ou imagem dos sites de referência foi copiada.
+   Site estático, sem dependências externas, sem JS de terceiros. */
 :root{
-  --violeta:#1e1b4b; --violeta-2:#2d2a6e; --violeta-3:#3b368f;
-  --laranja:#f59e0b; --laranja-2:#d97706; --laranja-claro:#fef3c7;
-  --verde:#15803d; --verde-claro:#dcfce7;
-  --fundo:#f6f7f9; --texto:#1a1a1a; --cinza:#4b5563; --cinza-claro:#6b7280;
-  --borda:#e5e7eb; --branco:#fff; --raio:14px;
+  --fundo:#0b0b14; --fundo-2:#12121f; --card:#1a1a2e; --card-2:#22223a;
+  --borda:#2e2e4a; --borda-clara:#3d3d63;
+  --violeta:#7c3aed; --violeta-2:#4c1d95; --violeta-3:#a78bfa;
+  --laranja:#f59e0b; --laranja-2:#ea580c; --laranja-claro:#fbbf24;
+  --verde:#4ade80; --verde-escuro:#22c55e;
+  --texto:#f4f4f5; --cinza:#a1a1aa; --cinza-claro:#71717a;
+  --raio:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--violeta-3)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 .container{max-width:1120px;margin:0 auto;padding:0 16px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--laranja);color:#111827;padding:10px 16px;font-weight:800;z-index:10}
+.skip{position:absolute;left:-9999px;top:0;background:var(--laranja);color:#111827;padding:10px 16px;font-weight:800;z-index:20}
 .skip:focus{left:8px;top:8px}
+.visually-hidden{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-/* Topo / hero */
-.topo{background:linear-gradient(135deg,var(--violeta) 0%,var(--violeta-2) 60%,#4c1d95 100%);color:#fff}
-.topo-interno{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:28px 0 24px}
-.logo-img{width:84px;height:84px;border-radius:20px;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.topo-texto{flex:1;min-width:240px}
-.logo{margin:0;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-1px;line-height:1.05}
-.logo-acento{color:var(--laranja)}
-.tagline{margin:6px 0 0;font-size:clamp(1.05rem,3vw,1.35rem);font-weight:800;color:#fbbf24}
-.subtitulo{margin:6px 0 0;color:#d1d5db;max-width:56ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{display:inline-block;text-align:center;padding:13px 20px;border-radius:10px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+/* Topo fixo */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(11,11,20,.96);border-bottom:1px solid var(--borda);backdrop-filter:blur(6px)}
+.topbar-interno{display:flex;align-items:center;gap:12px;padding:10px 0}
+.marca{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.marca-logo{width:44px;height:44px;border-radius:12px}
+.marca-nome{font-size:1.45rem;font-weight:900;letter-spacing:-1px;color:#fff}
+.marca-ponto{color:var(--laranja)}
+.topbar-busca{flex:1;min-width:120px}
+.topbar-busca input{width:100%;padding:12px 16px;font-size:1rem;border:2px solid var(--borda);border-radius:999px;background:var(--fundo-2);color:var(--texto)}
+.topbar-busca input::placeholder{color:var(--cinza-claro)}
+.topbar-busca input:focus{border-color:var(--laranja);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.btn{display:inline-block;text-align:center;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:.95rem}
+.btn-insta{flex:none;padding:9px 14px;border-color:var(--borda-clara);color:#fff;font-size:.88rem}
+.btn-insta:hover{border-color:var(--laranja);color:var(--laranja-claro)}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse at 20% 0%,#4c1d95 0%,transparent 55%),linear-gradient(135deg,#1e1b4b 0%,#12121f 70%);border-bottom:1px solid var(--borda)}
+.hero-interno{padding:40px 0 32px}
+.hero-selo{display:inline-block;margin:0 0 12px;padding:6px 12px;border:1px solid var(--violeta);border-radius:999px;color:var(--violeta-3);font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.hero h1{margin:0;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.05;letter-spacing:-1.5px}
+.hero-destaque{color:var(--laranja)}
+.hero-sub{margin:14px 0 0;color:#d4d4d8;max-width:56ch;font-size:1.08rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn-laranja{background:var(--laranja);color:#111827}
 .btn-laranja:hover{background:var(--laranja-2);color:#fff}
 .btn-borda{border-color:#fff;color:#fff}
 .btn-borda:hover{background:rgba(255,255,255,.12)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0;padding:0;list-style:none;color:#e5e7eb;font-size:.92rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;padding:0;list-style:none;color:#d4d4d8;font-size:.92rem}
 .hero-stats strong{color:#fff}
 
-/* Selos de confiança */
-.selos{background:var(--branco);border-bottom:1px solid var(--borda)}
-.selos ul{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;list-style:none;margin:0;padding:12px 16px;font-size:.92rem;font-weight:700;color:var(--violeta)}
+/* Selos */
+.selos{background:var(--fundo-2);border-bottom:1px solid var(--borda)}
+.selos ul{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;list-style:none;margin:0;padding:12px 16px;font-size:.92rem;font-weight:700;color:#e4e4e7}
 .selos li::before{content:"✓ ";color:var(--verde);font-weight:900}
 
-/* Busca e filtros */
-.busca-area{padding:24px 0 6px}
-#busca{width:100%;padding:15px 16px;font-size:1.05rem;border:2px solid #d1d5db;border-radius:12px;background:#fff}
-#busca:focus{border-color:var(--laranja);outline:none;box-shadow:0 0 0 3px var(--laranja-claro)}
-.busca-dica{margin:10px 2px 0;color:var(--cinza);font-size:.92rem}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
-.filtro{padding:11px 16px;border:1px solid #d1d5db;border-radius:999px;background:#fff;cursor:pointer;font-size:.95rem;font-weight:700;color:var(--texto)}
-.filtro:hover{border-color:var(--laranja)}
-.filtro[aria-pressed="true"]{background:var(--violeta);color:#fff;border-color:var(--violeta)}
-.ordenar{margin:6px 0 0;color:var(--cinza);font-size:.9rem}
-.sem-resultado{text-align:center;color:var(--cinza-claro);padding:28px 0}
+/* Espaço publicitário — vazio e marcado, pronto para AdSense */
+.ad{margin:24px 0;border:1px dashed var(--borda-clara);border-radius:var(--raio);background:var(--fundo-2);padding:18px;text-align:center;min-height:96px}
+.ad-rotulo{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza);border:1px solid var(--borda);border-radius:999px;padding:3px 10px}
+.ad-texto{margin:10px 0 0;font-weight:800;color:var(--cinza)}
+.ad-sub{margin:4px 0 0;font-size:.88rem;color:var(--cinza-claro)}
+
+/* Chips de categoria */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:20px 2px 6px;scrollbar-width:thin}
+.chip{flex:none;padding:11px 18px;border:1px solid var(--borda-clara);border-radius:999px;background:var(--card);cursor:pointer;font-size:.95rem;font-weight:800;color:var(--texto)}
+.chip:hover{border-color:var(--laranja)}
+.chip[aria-pressed="true"]{background:var(--laranja);color:#111827;border-color:var(--laranja)}
+.dica{margin:10px 2px 0;color:var(--cinza);font-size:.92rem}
+.sem-resultado{text-align:center;color:var(--cinza);padding:28px 0}
+
+/* Seções */
+.secao-cabecalho{margin:28px 0 4px}
+.secao-cabecalho h2{margin:0;font-size:1.5rem;letter-spacing:-.5px}
+.secao-cabecalho p{margin:6px 0 0;color:var(--cinza);font-size:.95rem}
+
+/* Cupons — horizontal, como nos apps */
+.cupons-lista{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x mandatory}
+.cupom{flex:none;width:280px;scroll-snap-align:start;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid var(--borda-clara);border-radius:var(--raio);padding:18px}
+.cupom-valor{margin:0;font-size:1.5rem;font-weight:900;color:var(--laranja-claro)}
+.cupom-descricao{margin:4px 0 0;font-weight:800}
+.cupom-aviso{margin:8px 0 0;font-size:.88rem;color:#d4d4d8}
 
 /* Grade de ofertas */
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:18px 0 36px}
-.card{position:relative;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.card:hover{box-shadow:0 8px 24px rgba(30,27,75,.14);border-color:#c7c3f5}
-.card h2{margin:0;font-size:1.15rem;line-height:1.3}
-.selo-desconto{position:absolute;top:12px;right:12px;background:var(--verde);color:#fff;font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px}
-.selo-extra{background:var(--laranja);color:#111827;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px}
-.categoria{font-size:.78rem;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:.04em;padding-right:64px}
+.card{position:relative;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:0 0 18px;display:flex;flex-direction:column;gap:9px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.card:hover{border-color:var(--violeta);box-shadow:0 10px 28px rgba(124,58,237,.28)}
+.card-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px;background:linear-gradient(135deg,#312e81,#4c1d95 55%,#7c3aed)}
+.card-icone{font-size:4rem;font-weight:900;color:rgba(255,255,255,.92);text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.card-loja{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.card .categoria,.card h3,.card .descricao,.card .preco,.card .preco-pix,.card .loja,.card .conferencia,.card .publicidade,.card .aviso-preco{padding-left:18px;padding-right:18px}
+.card h3{margin:0;font-size:1.12rem;line-height:1.3}
+.categoria{margin:0;font-size:.76rem;font-weight:800;color:var(--laranja-claro);text-transform:uppercase;letter-spacing:.05em}
 .descricao{margin:0;color:var(--cinza)}
-.preco{margin:0;font-size:1.05rem}
-.preco strong{font-size:1.55rem;color:var(--verde)}
-.preco-antigo{text-decoration:line-through;color:#9ca3af;margin-right:8px;font-size:.95rem}
-.loja,.conferencia{margin:0;font-size:.88rem;color:var(--cinza-claro)}
-.botao{display:block;text-align:center;margin-top:auto;padding:13px;background:var(--laranja);color:#111827;font-weight:800;text-decoration:none;border-radius:10px;font-size:1.02rem}
+.preco{margin:0}
+.preco strong{font-size:1.9rem;color:var(--verde);letter-spacing:-1px}
+.preco-pix{margin:0;font-size:.95rem;font-weight:800;color:var(--verde)}
+.loja,.conferencia{margin:0;font-size:.88rem;color:var(--cinza)}
+.botao{display:block;text-align:center;margin:auto 18px 0;padding:14px;background:var(--laranja);color:#111827;font-weight:800;text-decoration:none;border-radius:10px;font-size:1.05rem}
 .botao:hover{background:var(--laranja-2);color:#fff}
-.publicidade{margin:0;font-size:.8rem;font-weight:800;color:#92400e;text-align:center}
+.publicidade{margin:0;font-size:.8rem;font-weight:800;color:var(--laranja-claro);text-align:center}
 .aviso-preco{margin:0;font-size:.82rem;color:var(--cinza-claro);text-align:center}
 
 /* Como funciona + FAQ */
-.como,.faq{background:#fff;border-top:1px solid var(--borda);padding:28px 0}
-.como h2,.faq h2{margin:0 0 12px;font-size:1.4rem;color:var(--violeta)}
-.como ol{margin:0;padding-left:22px;display:grid;gap:8px}
-.faq details{border:1px solid var(--borda);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.faq summary{font-weight:800;cursor:pointer;color:var(--violeta)}
+.como,.faq{background:var(--fundo-2);border:1px solid var(--borda);border-radius:var(--raio);padding:24px;margin-bottom:20px}
+.como h2,.faq h2{margin:0 0 12px;font-size:1.4rem}
+.como ol{margin:0;padding-left:22px;display:grid;gap:8px;color:#d4d4d8}
+.faq details{border:1px solid var(--borda);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.faq summary{font-weight:800;cursor:pointer;color:#fff}
 .faq p{margin:8px 0 0;color:var(--cinza)}
 
 /* Rodapé */
-.rodape{background:var(--violeta);color:#d1d5db;padding:30px 0;font-size:.95rem}
+.rodape{background:#08080f;border-top:1px solid var(--borda);color:var(--cinza);padding:30px 0;font-size:.95rem}
 .rodape strong{color:#fff}
-.rodape a{color:#fbbf24}
-.rodape-exemplo{color:#9ca3af}
+.rodape a{color:var(--laranja-claro)}
+
 @media (max-width:600px){
-  .topo-interno{padding:22px 0 18px}
-  .logo-img{width:64px;height:64px}
+  .btn-insta{display:none}
+  .hero-interno{padding:30px 0 24px}
   .grade{grid-template-columns:1fr}
   .btn{flex:1}
+  .cupom{width:240px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
